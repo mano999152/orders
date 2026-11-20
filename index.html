@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متابعة الأوردرات - مستر بوك</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1f2a37;--mut:#6b7280;--pri:#0f766e;--pri2:#115e59;--line:#e5e1d8;--red:#b91c1c;--wa:#16a34a;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;font-size:16px}
+header{background:var(--pri);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{margin:0;font-size:19px}
+button{font-family:inherit;font-size:15px;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600}
+.btn-add{background:#fff;color:var(--pri)}
+main{max-width:720px;margin:0 auto;padding:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:12px;padding:10px;text-align:center;border:1px solid var(--line)}
+.stat b{display:block;font-size:17px}.stat span{font-size:12px;color:var(--mut)}
+.search{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.name{font-size:18px;font-weight:700}
+.track{direction:ltr;display:inline-block;background:#ecfdf5;color:var(--pri2);padding:2px 8px;border-radius:8px;font-weight:700;font-size:14px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:10px 0;font-size:14px}
+.grid div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:3px 0}
+.grid span{color:var(--mut)}
+.rem{color:var(--warn);font-weight:700}.rem.ok{color:var(--pri)}
+.badge{font-size:12px;padding:3px 8px;border-radius:99px;background:#fef3c7;color:#92400e;white-space:nowrap}
+.badge.sent{background:#dcfce7;color:#166534}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.send{background:var(--wa);color:#fff;text-decoration:none;border-radius:10px;padding:10px 14px;font-weight:700;font-size:15px;display:inline-block}
+.ghost{background:#f3f4f6;color:var(--ink)}
+.del{background:#fee2e2;color:var(--red)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.sheet h2{margin:0 0 10px;font-size:18px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fafafa}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc{background:#f0fdfa;border-radius:10px;padding:10px;margin-top:12px;font-weight:700;display:flex;justify-content:space-between}
+.foot{display:flex;gap:8px;margin-top:14px}
+.foot .save{flex:1;background:var(--pri);color:#fff}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+.scan{background:var(--pri);color:#fff;padding:0 12px;white-space:nowrap;font-size:14px}
+.bk{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:8px 0 30px}
+</style>
+</head>
+<body>
+<header><h1>📦 متابعة الأوردرات</h1><button class="btn-add" id="addBtn">+ أوردر جديد</button></header>
+<main>
+  <div class="stats">
+    <div class="stat"><b id="sCount">0</b><span>عدد الأوردرات</span></div>
+    <div class="stat"><b id="sPaid">0</b><span>إجمالي المدفوع</span></div>
+    <div class="stat"><b id="sRem">0</b><span>إجمالي المتبقي</span></div>
+  </div>
+  <input class="search" id="q" placeholder="ابحث بالاسم أو رقم التتبع أو الفاتورة...">
+  <div id="list"></div>
+  <div class="bk"><button class="ghost" id="exportBtn">⬇ نسخة احتياطية</button><button class="ghost" id="importBtn">⬆ استيراد</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
+  <div class="note" id="saveNote">البيانات محفوظة على جهازك — خد نسخة احتياطية من وقت للتاني</div>
+</main>
+
+<div class="modal" id="modal"><div class="sheet">
+  <h2 id="mTitle">أوردر جديد</h2>
+  <label>اسم العميل *</label><input id="fName">
+  <label>رقم موبايل العميل (واتساب) — للإرسال</label><input id="fPhone" inputmode="tel" placeholder="01012345678">
+  <div class="row2">
+    <div><label>رقم التتبع</label><div style="display:flex;gap:6px"><input id="fTrack" style="direction:ltr;text-align:right;min-width:0"><button type="button" class="scan" id="scanBtn">📷 مسح</button></div><input type="file" id="scanFile" accept="image/*" capture="environment" hidden></div>
+    <div><label>رقم الفاتورة</label><input id="fInv"></div>
+  </div>
+  <label>الصنف</label><input id="fItem">
+  <div class="row2">
+    <div><label>إجمالي الفاتورة</label><input id="fTotal" type="number" inputmode="decimal"></div>
+    <div><label>المدفوع</label><input id="fPaid" type="number" inputmode="decimal"></div>
+  </div>
+  <div class="row2">
+    <div><label>سعر الشحن الأصلي</label><input id="fShip" type="number" inputmode="decimal"></div>
+    <div><label>سعر الشحن المضاف</label><input id="fShipAdd" type="number" inputmode="decimal"></div>
+  </div>
+  <div class="calc"><span>المتبقي</span><span id="fRem">0</span></div>
+  <div class="foot"><button class="save" id="saveBtn">حفظ</button><button class="ghost" id="cancelBtn">إلغاء</button></div>
+</div></div>
+
+<div class="modal" id="confirm"><div class="sheet">
+  <h2>حذف الأوردر؟</h2><p id="cText"></p>
+  <div class="foot"><button class="del save" id="cYes" style="flex:1">حذف</button><button class="ghost" id="cNo">إلغاء</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let orders=[],editId=null,delId=null,store=null,docRef=null;
+const LS='mrbook_orders_v1';
+const num=v=>parseFloat(v)||0;
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-US');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+
+function message(o){return `أهلاً بك يا ${o.name} 😊\nسعداء جدًا لأنك قمت بطلب عن طريق موقع مستر بوك، وهذا رقم التتبع الخاص بك: ${o.track||''}`}
+function waPhone(p){let d=String(p||'').replace(/\D/g,'');if(!d)return '';if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='20'+d.slice(1);return d}
+function waLink(o){const p=waPhone(o.phone);return p?`https://wa.me/${p}?text=${encodeURIComponent(message(o))}`:''}
+
+function render(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=orders.filter(o=>!q||[o.name,o.track,o.inv,o.item,o.phone].join(' ').toLowerCase().includes(q));
+  $('sCount').textContent=orders.length;
+  $('sPaid').textContent=fmt(orders.reduce((a,o)=>a+num(o.paid),0));
+  $('sRem').textContent=fmt(orders.reduce((a,o)=>a+Math.max(0,num(o.total)-num(o.paid)),0));
+  if(!list.length){$('list').innerHTML=`<div class="empty">${orders.length?'مفيش نتايج':'لسه مفيش أوردرات.<br>دوس على "+ أوردر جديد" وابدأ'}</div>`;return}
+  $('list').innerHTML=list.map(o=>{
+    const rem=num(o.total)-num(o.paid),link=waLink(o);
+    return `<div class="card">
+      <div class="top"><div><div class="name">${esc(o.name)}</div>${o.track?`<div class="track">${esc(o.track)}</div>`:''}</div>
+      <span class="badge ${o.sent?'sent':''}">${o.sent?'تم الإرسال ✓':'لم يُرسل'}</span></div>
+      <div class="grid">
+        <div><span>الفاتورة</span><b>${esc(o.inv)||'-'}</b></div>
+        <div><span>الصنف</span><b>${esc(o.item)||'-'}</b></div>
+        <div><span>الإجمالي</span><b>${fmt(num(o.total))}</b></div>
+        <div><span>المدفوع</span><b>${fmt(num(o.paid))}</b></div>
+        <div><span>المتبقي</span><b class="rem ${rem<=0?'ok':''}">${fmt(rem)}</b></div>
+        <div><span>الشحن الأصلي</span><b>${fmt(num(o.ship))}</b></div>
+        <div><span>الشحن المضاف</span><b>${fmt(num(o.shipAdd))}</b></div>
+        <div><span>الموبايل</span><b style="direction:ltr">${esc(o.phone)||'-'}</b></div>
+      </div>
+      <div class="actions">
+        ${link?`<a class="send" href="${link}" target="_blank" rel="noopener" data-sent="${o.id}">إرسال واتساب 💬</a>`:''}
+        <button class="ghost" data-copy="${o.id}">نسخ الرسالة</button>
+        <button class="ghost" data-edit="${o.id}">تعديل</button>
+        <button class="del" data-del="${o.id}">حذف</button>
+      </div></div>`}).join('');
+}
+
+async function persist(){
+  try{localStorage.setItem(LS,JSON.stringify(orders))}catch(e){}
+  if(docRef){try{await docRef.set({list:orders});$('saveNote').textContent='✓ البيانات محفوظة في حسابك'}catch(e){$('saveNote').textContent='تعذّر الحفظ السحابي، البيانات محفوظة على الجهاز فقط'}}
+}
+function sync(){render();persist()}
+
+function openForm(id){
+  editId=id||null;const o=orders.find(x=>x.id===id)||{};
+  $('mTitle').textContent=id?'تعديل الأوردر':'أوردر جديد';
+  $('fName').value=o.name||'';$('fPhone').value=o.phone||'';$('fTrack').value=o.track||'';$('fInv').value=o.inv||'';
+  $('fItem').value=o.item||'';$('fTotal').value=o.total??'';$('fPaid').value=o.paid??'';$('fShip').value=o.ship??'';$('fShipAdd').value=o.shipAdd??'';
+  calc();$('modal').classList.add('on');
+}
+function calc(){$('fRem').textContent=fmt(num($('fTotal').value)-num($('fPaid').value))}
+['fTotal','fPaid'].forEach(i=>$(i).addEventListener('input',calc));
+$('addBtn').onclick=()=>openForm();
+$('cancelBtn').onclick=()=>$('modal').classList.remove('on');
+$('saveBtn').onclick=()=>{
+  const name=$('fName').value.trim();if(!name){toast('اكتب اسم العميل');return}
+  const d={name,phone:$('fPhone').value.trim(),track:$('fTrack').value.trim(),inv:$('fInv').value.trim(),item:$('fItem').value.trim(),
+    total:num($('fTotal').value),paid:num($('fPaid').value),ship:num($('fShip').value),shipAdd:num($('fShipAdd').value)};
+  if(editId){const i=orders.findIndex(x=>x.id===editId);orders[i]={...orders[i],...d}}
+  else orders.unshift({id:'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),sent:false,...d});
+  $('modal').classList.remove('on');sync();toast('تم الحفظ');
+};
+$('q').addEventListener('input',render);
+$('list').addEventListener('click',async e=>{
+  const t=e.target.closest('[data-edit],[data-del],[data-copy],[data-sent]');if(!t)return;
+  if(t.dataset.edit)openForm(t.dataset.edit);
+  else if(t.dataset.del){delId=t.dataset.del;const o=orders.find(x=>x.id===delId);$('cText').textContent='هيتم حذف أوردر '+o.name;$('confirm').classList.add('on')}
+  else if(t.dataset.copy){const o=orders.find(x=>x.id===t.dataset.copy);
+    try{await navigator.clipboard.writeText(message(o));toast('تم نسخ الرسالة')}catch(_){window.prompt&&0;toast('تعذّر النسخ')}}
+  else if(t.dataset.sent){const o=orders.find(x=>x.id===t.dataset.sent);if(o&&!o.sent){o.sent=true;setTimeout(sync,300)}}
+});
+$('cNo').onclick=()=>$('confirm').classList.remove('on');
+$('cYes').onclick=()=>{orders=orders.filter(x=>x.id!==delId);$('confirm').classList.remove('on');sync();toast('تم الحذف')};
+
+// barcode scan from a photo
+function loadZX(){return new Promise((res,rej)=>{if(window.ZXing)return res();const t=document.createElement('script');t.src='zxing.min.js';t.onload=res;t.onerror=rej;document.head.appendChild(t)})}
+async function decodeImg(file){
+  const url=URL.createObjectURL(file);
+  try{
+    if('BarcodeDetector' in window){
+      try{const bmp=await createImageBitmap(file);const r=await new BarcodeDetector().detect(bmp);if(r.length&&r[0].rawValue)return r[0].rawValue}catch(e){}
+    }
+    await loadZX();
+    const r=await new ZXing.BrowserMultiFormatReader().decodeFromImageUrl(url);
+    return r.getText();
+  }finally{URL.revokeObjectURL(url)}
+}
+$('scanBtn').onclick=()=>$('scanFile').click();
+$('scanFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  toast('جاري قراءة الباركود...');
+  try{const t=await decodeImg(f);if(t){$('fTrack').value=t.trim();toast('تم: '+t.trim())}else toast('مش قادر أقرا الباركود')}
+  catch(err){toast('مش قادر أقرا الباركود، قرّب وصوّر تاني')}
+};
+
+// backup
+$('exportBtn').onclick=()=>{
+  const b=new Blob([JSON.stringify(orders,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='orders-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();toast('تم حفظ النسخة الاحتياطية');
+};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!Array.isArray(d))throw 0;
+    const ids=new Set(orders.map(o=>o.id));let n=0;
+    d.forEach(o=>{if(o&&o.id&&o.name&&!ids.has(o.id)){orders.push(o);n++}});
+    sync();toast('تم استيراد '+n+' أوردر')}
+  catch(_){toast('الملف مش صالح')}
+};
+
+// load
+try{orders=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){orders=[]}
+render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
