@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دوري الأبطال – دوري وكأس الطلاب</title>
+<meta name="claude:search" content="لعبة دوري وكأس مرحة للفصل: تنشئ دوري جديد (مثل دوري سنة 2026)، تضيف المتنافسين بصور شخصية معبرة، وتعطي كل واحد نقاط عند الإجابة الصحيحة. تظهر النقاط كأعمدة رأسية والكأس الذهبي في الأعلى لصاحب الصدارة، وتتغير ملامح الشخصيات بين الابتسامة والقوة والحزن والبكاء حسب التقدم والتأخر. شبيه بجدول ترتيب الدوري ولوحة المتصدرين.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'Cairo',system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#4b2fd6 0%,#2a6bf0 55%,#19b5e8 100%);background-attachment:fixed;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+ radial-gradient(2px 2px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(2px 2px at 78% 10%,#fff9 50%,transparent 51%),
+ radial-gradient(3px 3px at 44% 30%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 90% 40%,#fff9 50%,transparent 51%),
+ radial-gradient(2px 2px at 25% 60%,#fff6 50%,transparent 51%),radial-gradient(3px 3px at 62% 72%,#fff6 50%,transparent 51%);animation:twinkle 4s infinite alternate}
+@keyframes twinkle{to{opacity:.4}}
+h1,h2,h3,.fun{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+input{font-family:inherit}
+.hidden-svg{position:absolute;width:0;height:0}
+#app{max-width:1200px;margin:0 auto;padding:14px 14px 40px;position:relative}
+
+/* buttons */
+.btn{background:#ffd23f;color:#3a2a00;font-weight:900;border-radius:16px;padding:10px 18px;font-size:17px;box-shadow:0 5px 0 #c99a00;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c99a00}
+.btn.green{background:#3ddc84;color:#06361b;box-shadow:0 5px 0 #1f9a55}
+.btn.green:active{box-shadow:0 1px 0 #1f9a55}
+.btn.red{background:#ff5d6c;color:#fff;box-shadow:0 5px 0 #b82b3a}
+.btn.red:active{box-shadow:0 1px 0 #b82b3a}
+.btn.ghost{background:#ffffff26;color:#fff;box-shadow:0 5px 0 #0003}
+.btn.sm{padding:6px 12px;font-size:15px;border-radius:12px;box-shadow:0 3px 0 #c99a00}
+.btn.ghost.sm{box-shadow:0 3px 0 #0003}
+.btn.green.sm{box-shadow:0 3px 0 #1f9a55}
+
+/* home */
+.home-title{text-align:center;margin:18px 0 6px;font-size:clamp(34px,7vw,60px);font-weight:800;text-shadow:0 4px 0 #0003}
+.home-sub{text-align:center;opacity:.9;margin:0 0 20px;font-size:18px}
+.mascots{display:flex;justify-content:center;gap:8px;margin:6px 0 10px}
+.mascots .av{animation:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:20px}
+.card{background:#ffffff1f;backdrop-filter:blur(4px);border:2px solid #ffffff40;border-radius:24px;padding:16px;text-align:center;position:relative;cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-4px) rotate(-.6deg)}
+.card h3{margin:8px 0 2px;font-size:24px}
+.card .meta{opacity:.85;font-size:14px}
+.card .del{position:absolute;top:8px;left:8px;background:#0003;border-radius:50%;width:34px;height:34px;font-size:16px}
+.tag{display:inline-block;background:#ffd23f;color:#3a2a00;font-weight:900;border-radius:20px;padding:2px 10px;font-size:13px;margin-top:6px}
+.empty{text-align:center;padding:30px 10px;opacity:.95;font-size:18px}
+
+/* toolbar + hero */
+.bar-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar-top .sp{flex:1}
+.title{font-size:clamp(24px,5vw,40px);font-weight:800;text-align:center;margin:6px 0 0;text-shadow:0 3px 0 #0003;cursor:pointer}
+.hero{display:flex;flex-direction:column;align-items:center;margin-top:4px}
+.cup{position:relative;width:clamp(150px,34vw,210px);animation:float 3s ease-in-out infinite;filter:drop-shadow(0 10px 14px #0005)}
+.cup svg{width:100%;display:block}
+.cup .medal{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:41%;aspect-ratio:1;border-radius:50%;background:#fff7cf;overflow:hidden;border:3px solid #fff;box-shadow:inset 0 0 10px #0003;display:flex;align-items:center;justify-content:center;font-size:44px}
+.cup .medal .av{--s:100%!important;width:100%!important}
+.cup .shine{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+@keyframes float{50%{transform:translateY(-8px)}}
+.plate{margin-top:-14px;background:linear-gradient(#ffe27a,#ffb300);color:#4a2f00;border-radius:12px;padding:4px 22px;font-weight:900;font-size:clamp(16px,3.5vw,22px);box-shadow:0 4px 0 #b57700;z-index:2;text-align:center}
+.plate small{display:block;font-size:12px;font-weight:700;opacity:.8}
+
+/* chart */
+.chart-wrap{margin-top:16px;background:#ffffff1c;border:2px solid #ffffff33;border-radius:28px;padding:10px 6px 6px}
+.scroller{overflow-x:auto;overflow-y:hidden;direction:rtl;padding-bottom:6px}
+.track{--bz:clamp(360px,56vh,520px);--foot:104px;position:relative;direction:ltr;width:max(100%,calc(var(--n)*104px));height:calc(var(--bz) + var(--foot))}
+.track::after{content:"";position:absolute;left:0;right:0;top:var(--bz);height:12px;border-radius:8px;background:repeating-linear-gradient(90deg,#27c46a 0 24px,#2fd277 24px 48px);box-shadow:0 3px 0 #1a8a4a}
+.gridlines{position:absolute;left:0;right:0;top:0;height:var(--bz);pointer-events:none;background:repeating-linear-gradient(#fff2 0 2px,transparent 2px calc(var(--bz)/5))}
+.col{position:absolute;top:0;right:0;width:calc(100%/var(--n));height:100%;padding:0 6px;transform:translateX(calc(var(--i)*-100%));transition:transform .9s cubic-bezier(.3,1.35,.5,1);direction:rtl}
+.barzone{position:relative;height:var(--bz);display:flex;align-items:flex-end;justify-content:center}
+.bar{position:relative;width:min(74%,120px);height:max(10px,calc((var(--bz) - var(--avh))*var(--r)));transition:height .9s cubic-bezier(.3,1.35,.5,1);border-radius:16px 16px 0 0;background:linear-gradient(90deg,var(--c1),var(--c2) 55%,var(--c1));box-shadow:inset 0 6px 0 #fff4,inset 0 -8px 0 #0002,0 0 0 3px #fff3}
+.bar::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(45deg,#ffffff14 0 10px,transparent 10px 20px)}
+.avwrap{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:140%;display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:4px}
+.pts{background:#fff;color:#2b2b55;font-weight:900;font-size:18px;border-radius:14px;padding:0 12px;line-height:26px;box-shadow:0 3px 0 #0003;font-family:'Baloo Bhaijaan 2',sans-serif}
+.pts.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.45)}}
+.rank{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:26px;font-weight:900;text-shadow:0 2px 0 #0004}
+.col.first .bar{box-shadow:inset 0 6px 0 #fff4,inset 0 -8px 0 #0002,0 0 0 3px #ffd23f,0 0 22px #ffd23f}
+.foot{height:var(--foot);padding-top:18px;text-align:center}
+.nm{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.fbtns{display:flex;gap:5px;justify-content:center;margin-top:5px}
+.fbtns .btn{padding:4px 10px;font-size:15px;box-shadow:0 3px 0 #1f9a55}
+.fbtns .btn.ghost{box-shadow:0 3px 0 #0003}
+.float{position:absolute;bottom:60%;left:50%;font-weight:900;font-size:30px;pointer-events:none;animation:rise 1.2s ease-out forwards;text-shadow:0 3px 0 #0005;z-index:20;font-family:'Baloo Bhaijaan 2',sans-serif}
+.float.up{color:#7dff9b}.float.down{color:#ff8a8a}
+@keyframes rise{from{transform:translate(-50%,0) scale(.6);opacity:1}to{transform:translate(-50%,-90px) scale(1.4);opacity:0}}
+
+/* avatars */
+.av{--s:80px;width:var(--s);position:relative;display:inline-block;line-height:0}
+.av svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 4px #0004)}
+.av .photo{width:var(--s);height:var(--s);border-radius:50%;background-size:cover;background-position:center;border:4px solid var(--bd,#fff);box-shadow:0 4px 8px #0004}
+.av .mbadge{position:absolute;bottom:-4px;right:-6px;font-size:calc(var(--s)*.34);line-height:1;background:#fff;border-radius:50%;padding:2px;box-shadow:0 2px 4px #0004}
+.av.m-king{--bd:#ffd23f;animation:bounce 1s infinite}
+.av.m-happy{--bd:#3ddc84;animation:hop 2.4s infinite}
+.av.m-neutral{--bd:#fff}
+.av.m-sad{--bd:#9aa6c4;animation:sway 3s infinite ease-in-out;transform-origin:50% 100%}
+.av.m-cry{--bd:#5ac8ff;animation:shake .45s infinite}
+@keyframes bounce{50%{transform:translateY(-8px) scale(1.04)}}
+@keyframes hop{0%,70%,100%{transform:none}80%{transform:translateY(-8px)}90%{transform:translateY(0)}}
+@keyframes sway{50%{transform:rotate(-4deg)}}
+@keyframes shake{25%{transform:translateX(-2px) rotate(-2deg)}75%{transform:translateX(2px) rotate(2deg)}}
+.tear{animation:tear .9s infinite;transform-box:fill-box}
+.tear.b{animation-delay:.35s}
+@keyframes tear{0%{opacity:0;transform:translateY(-6px)}30%{opacity:.95}100%{opacity:0;transform:translateY(8px)}}
+
+/* modal */
+.ov{position:fixed;inset:0;background:#10063cb3;display:flex;align-items:center;justify-content:center;z-index:100;padding:12px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.modal{background:linear-gradient(180deg,#fff,#eef3ff);color:#2b2b55;border-radius:28px;padding:18px;width:min(560px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px #0008;animation:zoom .25s cubic-bezier(.3,1.5,.5,1)}
+@keyframes zoom{from{transform:scale(.8);opacity:0}}
+.modal h2{margin:0 0 10px;text-align:center;font-size:28px}
+.modal label{font-weight:900;display:block;margin:10px 0 4px}
+.modal input[type=text],.modal input[type=number]{width:100%;font-size:18px;padding:8px 12px;border:3px solid #d5dcff;border-radius:14px;font-weight:700;color:#2b2b55;background:#fff}
+.modal input:focus{outline:none;border-color:#6c5cff}
+.row{display:flex;gap:8px;align-items:center}
+.rows{display:flex;flex-direction:column;gap:8px;max-height:42vh;overflow:auto;padding:4px}
+.pick{border:3px solid #d5dcff;border-radius:50%;background:#fff;padding:0;width:56px;height:56px;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pick .av{--s:50px}
+.stepper{display:flex;gap:8px;align-items:center;justify-content:center}
+.stepper button{width:44px;height:44px;border-radius:50%;background:#6c5cff;color:#fff;font-size:26px;font-weight:900}
+.stepper input{width:90px!important;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.chip{background:#e8ecff;color:#2b2b55;border-radius:20px;padding:6px 14px;font-weight:900;font-size:16px}
+.chip.plus{background:#d3f9d8;color:#176b2c}.chip.minus{background:#ffe0e0;color:#a32222}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin-top:4px}
+.avgrid button{background:#fff;border:3px solid #d5dcff;border-radius:16px;padding:3px;display:flex;justify-content:center}
+.avgrid button.sel{border-color:#6c5cff;background:#efeaff}
+.avgrid .av{--s:44px}
+.moods{display:flex;justify-content:space-around;margin:8px 0;text-align:center;font-size:12px;font-weight:700}
+.moods .av{--s:46px;animation:none}
+.big-av{text-align:center;margin:4px 0}
+.big-av .pt{font-size:34px;font-weight:900;font-family:'Baloo Bhaijaan 2',sans-serif}
+.mfoot{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+
+/* podium */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:12px 0;direction:ltr}
+.pod{width:30%;text-align:center}
+.pod .blk{border-radius:14px 14px 0 0;color:#fff;font-size:34px;font-weight:900;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-family:'Baloo Bhaijaan 2'}
+.pod .pn{font-weight:900;font-size:16px;margin-top:4px;direction:rtl}
+.pod .pp{font-size:14px;font-weight:700;direction:rtl;opacity:.8;margin-bottom:4px}
+.rest{margin-top:8px;font-weight:700}
+.rest div{display:flex;justify-content:space-between;padding:4px 10px;border-bottom:1px dashed #cfd6ff}
+
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,120px);background:#fff;color:#2b2b55;font-weight:900;padding:12px 20px;border-radius:20px;box-shadow:0 8px 24px #0006;z-index:200;transition:transform .35s cubic-bezier(.3,1.5,.5,1);max-width:92vw;text-align:center;font-size:17px}
+#toast.show{transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:150;width:100%;height:100%}
+@media(max-width:600px){.btn{font-size:15px;padding:8px 12px}.fbtns .btn{font-size:14px;padding:4px 8px}}
+</style>
+</head>
+<body>
+<svg class="hidden-svg" aria-hidden="true"><defs><clipPath id="avclip"><circle cx="50" cy="50" r="48"/></clipPath></defs></svg>
+<div id="app"></div>
+<canvas id="confetti"></canvas>
+<div id="toast"></div>
+
+<script>
+/* ============ بيانات ============ */
+const KEY='studentLeague.v1';
+const PRESETS=[
+ {skin:'#f6c9a0',hair:'#3b2a20',style:0,shirt:'#ff6b6b'},
+ {skin:'#e8b088',hair:'#1c1c1c',style:1,shirt:'#4dabf7'},
+ {skin:'#c68a5e',hair:'#2a1a12',style:3,shirt:'#51cf66'},
+ {skin:'#f6c9a0',hair:'#9a5a22',style:2,shirt:'#f783ac'},
+ {skin:'#e0a57a',hair:'#ff7eb6',style:5,shirt:'#9775fa'},
+ {skin:'#f1c19b',hair:'#e8590c',style:6,shirt:'#ffa94d',bow:'#ff4d8d'},
+ {skin:'#a86f4a',hair:'#111',style:0,shirt:'#845ef7'},
+ {skin:'#f6c9a0',hair:'#2f7de1',style:4,shirt:'#f59f00'},
+ {skin:'#d79a6e',hair:'#4a2c1a',style:2,shirt:'#20c997'},
+ {skin:'#8a5a3b',hair:'#111',style:3,shirt:'#ff922b'},
+ {skin:'#f3d0b0',hair:'#6741d9',style:5,shirt:'#ff8787'},
+ {skin:'#e8b088',hair:'#d9480f',style:1,shirt:'#339af0'},
+ {skin:'#f6c9a0',hair:'#fcc419',style:6,shirt:'#e599f7',bow:'#7950f2'},
+ {skin:'#c68a5e',hair:'#e03131',style:4,shirt:'#74c0fc'},
+ {skin:'#f1c19b',hair:'#212529',style:0,shirt:'#69db7c'},
+ {skin:'#b57a52',hair:'#1b1b1b',style:5,shirt:'#ffd43b'}
+];
+const MOODS=['king','happy','neutral','sad','cry'];
+const MOODNAME={king:'قوي 💪',happy:'مبسوط',neutral:'عادي',sad:'زعلان',cry:'بيعيّط'};
+const MOODEMO={king:'💪',happy:'😄',neutral:'🙂',sad:'😢',cry:'😭'};
+const PAL=[['#ff5d6c','#ff8a5c'],['#3d8bff','#5ac8ff'],['#7c4dff','#b388ff'],['#26c281','#6ee7a8'],['#ff9f1c','#ffd166'],['#ec4899','#f9a8d4'],['#14b8a6','#5eead4'],['#f43f5e','#fda4af'],['#6366f1','#a5b4fc'],['#84cc16','#d9f99d']];
+
+let S=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.leagues)return d}catch(e){}return{leagues:[],cur:null,mute:false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('⚠️ مساحة التخزين ممتلئة (الصور كبيرة)')}}
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cur=()=>S.leagues.find(l=>l.id===S.cur);
+
+/* ============ الشخصيات ============ */
+function avatarSVG(p,mood){
+ const sk=p.skin,h=p.hair,sh=p.shirt,st=p.style,bow=p.bow||'#ff4d8d';
+ let back='',front='';
+ if(st===2)back=`<path d="M19 58 Q15 16 50 16 Q85 16 81 58 L84 90 Q50 98 16 90Z" fill="${h}"/>`;
+ if(st===5)back=`<path d="M13 62 Q9 8 50 8 Q91 8 87 62 Q90 86 96 104 L4 104 Q10 86 13 62Z" fill="${h}"/>`;
+ if(st===6)back=`<circle cx="17" cy="50" r="11" fill="${h}"/><circle cx="83" cy="50" r="11" fill="${h}"/>`;
+ if(st===0)front=`<path d="M23 50 Q20 18 50 19 Q80 18 77 50 Q72 32 50 33 Q28 32 23 50Z" fill="${h}"/>`;
+ if(st===1)front=`<path d="M23 50 L21 30 L33 35 L36 15 L47 31 L57 12 L64 31 L77 22 L77 50 Q70 34 50 35 Q30 34 23 50Z" fill="${h}"/>`;
+ if(st===2)front=`<path d="M22 52 Q22 20 50 21 Q78 20 78 52 Q68 30 44 34 Q30 38 22 52Z" fill="${h}"/>`;
+ if(st===3)front=[[30,31],[42,24],[56,24],[69,31],[24,44],[76,44]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="${h}"/>`).join('');
+ if(st===4)front=`<path d="M23 46 Q24 17 50 17 Q76 17 77 46Z" fill="${h}"/><path d="M26 45 Q50 38 74 45 L92 52 Q50 46 22 52Z" fill="${h}" stroke="#0003" stroke-width="1.5"/>`;
+ if(st===5)front=`<path d="M22 60 Q20 20 50 21 Q80 20 78 60 Q76 38 50 37 Q24 38 22 60Z" fill="${h}"/><path d="M22 60 Q20 20 50 21 Q80 20 78 60" fill="none" stroke="#0002" stroke-width="2"/>`;
+ if(st===6)front=`<path d="M23 50 Q20 18 50 19 Q80 18 77 50 Q60 36 50 40 Q40 36 23 50Z" fill="${h}"/><circle cx="15" cy="40" r="5.5" fill="${bow}"/><circle cx="85" cy="40" r="5.5" fill="${bow}"/>`;
+ const E=x=>`<circle cx="${x}" cy="55" r="3.8" fill="#222"/><circle cx="${x+1.3}" cy="53.7" r="1.3" fill="#fff"/>`;
+ const brow=(a,b)=>`<path d="${a}" stroke="#2a1a12" stroke-width="3" stroke-linecap="round" fill="none"/><path d="${b}" stroke="#2a1a12" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+ const cheeks=`<circle cx="30" cy="65" r="5" fill="#ff8aa0" opacity=".55"/><circle cx="70" cy="65" r="5" fill="#ff8aa0" opacity=".55"/>`;
+ let f='',top='',bg='#dfe9ff';
+ if(mood==='king'){bg='#ffe9a8';
+  f=E(39)+E(61)+brow('M30 46 L45 50','M70 46 L55 50')+`<path d="M37 65 Q50 84 63 65Z" fill="#7a1f2b"/><path d="M39 65.6 Q50 70 61 65.6 Q50 68 39 65.6Z" fill="#fff"/>`+cheeks;
+  top=`<path d="M31 24 L33 2 L42 13 L50 -3 L58 13 L67 2 L69 24Z" fill="#ffc400" stroke="#e08a00" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="-3" r="2.6" fill="#ff5d6c"/><circle cx="33" cy="2" r="2.2" fill="#3d8bff"/><circle cx="67" cy="2" r="2.2" fill="#3ddc84"/><text x="76" y="16" font-size="15">✨</text>`;
+ }else if(mood==='happy'){bg='#c9f2c7';
+  f=E(39)+E(61)+`<path d="M32 47 Q38 43 45 47" stroke="#2a1a12" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M55 47 Q62 43 68 47" stroke="#2a1a12" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M39 64 Q50 80 61 64Z" fill="#7a1f2b"/><path d="M44 71 Q50 66 56 71 Q50 76 44 71Z" fill="#ff7a8a"/>`+cheeks;
+ }else if(mood==='neutral'){
+  f=E(39)+E(61)+`<path d="M42 68 Q50 74 58 68" stroke="#7a1f2b" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ }else if(mood==='sad'){bg='#d5dbe8';
+  f=E(39)+E(61)+`<circle cx="40" cy="57" r="1.6" fill="#fff"/><circle cx="62" cy="57" r="1.6" fill="#fff"/>`+brow('M30 51 L45 46','M70 51 L55 46')+`<path d="M42 72 Q50 63 58 72" stroke="#7a1f2b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M76 40 q-5 9 0 13 q5 -4 0 -13" fill="#7fd4ff"/>`;
+ }else{bg='#bfd9f5';
+  f=`<path d="M32 51 L45 56 L32 61" stroke="#222" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 51 L55 56 L68 61" stroke="#222" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+brow('M30 48 L45 43','M70 48 L55 43')+`<path d="M40 77 Q50 62 60 77Z" fill="#7a1f2b"/><path class="tear" d="M36 60 q-5 12 0 22 q6 -10 0 -22" fill="#5ac8ff"/><path class="tear b" d="M64 60 q5 12 0 22 q-6 -10 0 -22" fill="#5ac8ff"/><path class="tear b" d="M30 64 q-3 8 0 14 q4 -6 0 -14" fill="#8fdcff"/><path class="tear" d="M70 64 q3 8 0 14 q-4 -6 0 -14" fill="#8fdcff"/>`;
+ }
+ return `<svg viewBox="0 -8 100 108" aria-hidden="true"><g clip-path="url(#avclip)"><circle cx="50" cy="50" r="48" fill="${bg}"/><path d="M8 104 Q10 80 36 78 L64 78 Q90 80 92 104Z" fill="${sh}"/>${back}<rect x="42" y="72" width="16" height="14" fill="${sk}"/><circle cx="24" cy="56" r="5" fill="${sk}"/><circle cx="76" cy="56" r="5" fill="${sk}"/><ellipse cx="50" cy="54" rx="26" ry="28" fill="${sk}"/>${front}${f}</g><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="3"/>${top}</svg>`;
+}
+function avHTML(a,mood,size){
+ const photo=a.type==='photo';
+ const inner=photo?`<div class="photo" style="background-image:url(${a.data})"></div><span class="mbadge">${MOODEMO[mood]}</span>`:avatarSVG(PRESETS[a.i%PRESETS.length],mood);
+ return `<div class="av m-${mood}" style="--s:${size}px">${inner}</div>`;
+}
+function readPhoto(file,cb){
+ const fr=new FileReader();
+ fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);cb(c.toDataURL('image/jpeg',.8))};im.src=fr.result};
+ fr.readAsDataURL(file);
+}
+
+/* ============ الصوت والاحتفال ============ */
+let actx;
+function snd(seq,type='sine'){
+ if(S.mute)return;
+ try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;
+  seq.forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d);t+=d*.75});}catch(e){}
+}
+const SND={up:()=>snd([[660,.1],[880,.18]]),down:()=>snd([[330,.18]],'triangle'),win:()=>snd([[523,.1],[659,.1],[784,.1],[1047,.3]],'square'),sad:()=>snd([[400,.2],[300,.25],[220,.4]],'triangle')};
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let parts=[],raf=0;
+function confetti(n=140){
+ cv.width=innerWidth;cv.height=innerHeight;
+ for(let i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:5+Math.random()*7,a:Math.random()*6,va:(Math.random()-.5)*.3,c:`hsl(${Math.random()*360},90%,60%)`});
+ if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+ cx.clearRect(0,0,cv.width,cv.height);
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});
+ parts=parts.filter(p=>p.y<cv.height+20);
+ raf=parts.length?requestAnimationFrame(tick):0;
+ if(!raf)cx.clearRect(0,0,cv.width,cv.height);
+}
+let tt;function toast(m){const t=document.getElementById('toast');t.innerHTML=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
+
+/* ============ منطق الدوري ============ */
+function ranks(l){
+ const arr=l.students.map((s,i)=>({s,i})).sort((a,b)=>b.s.points-a.s.points||a.i-b.i);
+ const rk={};arr.forEach(o=>{rk[o.s.id]=1+l.students.filter(t=>t.points>o.s.points).length});
+ return{order:arr.map(o=>o.s),rk};
+}
+function addPoints(l,id,delta){
+ const t0=l.students.find(s=>s.id===id);if(!t0)return;
+ if(delta<0&&t0.points<=0)return toast('النقاط وصلت صفر 😅');
+ (l.hist=l.hist||[]).push(Object.fromEntries(l.students.map(s=>[s.id,[s.points,s.mood]])));if(l.hist.length>40)l.hist.shift();
+ const before=ranks(l).rk;
+ t0.points=Math.max(0,t0.points+delta);
+ const {rk:after}=ranks(l);
+ const pts=l.students.map(s=>s.points),mx=Math.max(...pts),mn=Math.min(...pts),n=l.students.length;
+ l.students.forEach(s=>{
+  const d=after[s.id]-before[s.id],isK=after[s.id]===1&&s.points>0;
+  if(d<0)s.mood=isK?'king':'happy';
+  else if(d>0)s.mood=(d>=2||(n>2&&s.points===mn&&mn<mx))?'cry':'sad';
+  else if(s.id===id)s.mood=delta>0?(isK?'king':'happy'):'sad';
+  else if(isK)s.mood='king';
+ });
+ // أحداث للرسائل
+ const overtaken=delta>0?l.students.filter(o=>o.id!==id&&before[o.id]<before[id]&&after[o.id]>after[id]):[];
+ const newLeader=delta>0&&after[id]===1&&points1(l)&&l.students.filter(s=>after[s.id]===1).length===1&&before[id]!==1;
+ save();
+ return{overtaken,newLeader,delta,id,cry:l.students.filter(s=>s.mood==='cry'&&after[s.id]>before[s.id])};
+}
+const points1=l=>Math.max(...l.students.map(s=>s.points))>0;
+
+/* ============ الشاشة الرئيسية ============ */
+const app=document.getElementById('app');
+function go(id){S.cur=id;save();render()}
+function render(){S.cur&&cur()?renderLeague():renderHome()}
+
+function renderHome(){
+ S.cur=null;
+ const demo=[0,1,3,5].map((i,k)=>avHTML({type:'p',i},MOODS[k],64)).join('');
+ app.innerHTML=`<div class="mascots">${demo}</div>
+ <h1 class="home-title">🏆 دوري الأبطال</h1>
+ <p class="home-sub">دوري وكأس للطلاب — جاوب صح، اجمع نقاط، وخد الكأس! 🎉</p>
+ <div style="text-align:center"><button class="btn green" data-a="new">➕ دوري جديد</button></div>
+ <div class="grid">${S.leagues.map(l=>{
+   const {order}=ranks(l);const ld=order[0];
+   return `<div class="card" data-open="${l.id}"><button class="del" data-del="${l.id}" title="حذف">🗑️</button>
+   ${ld?avHTML(ld.avatar,ld.points>0?'king':'neutral',72):''}
+   <h3>${esc(l.name)}</h3><div class="meta">${l.students.length} متنافس${ld&&ld.points>0?` · المتصدر: ${esc(ld.name)} (${ld.points})`:''}</div>
+   ${l.finished?'<span class="tag">🏁 انتهى</span>':''}</div>`}).join('')}</div>
+ ${S.leagues.length?'':'<div class="empty">لسه ماعندكش دوري.<br>اضغط «دوري جديد» وابدأ المنافسة! 🚀</div>'}`;
+}
+
+function newLeagueModal(){
+ const year=new Date().getFullYear();
+ let name=`دوري سنة ${year}`;
+ const mk=i=>({name:`طالب ${i+1}`,avatar:{type:'p',i:i%PRESETS.length}});
+ let rows=Array.from({length:6},(_,i)=>mk(i));
+ const m=showModal(`<h2>🏆 دوري جديد</h2>
+  <label>اسم الدوري</label><input type="text" id="ln" value="${esc(name)}">
+  <label style="text-align:center">عدد المتنافسين</label>
+  <div class="stepper"><button data-s="-1">−</button><input type="number" id="cnt" min="2" max="40" value="6"><button data-s="1">+</button></div>
+  <label>الأسماء والصور <small style="font-weight:500">(اضغط على الصورة لتغييرها • 📷 لرفع صورة حقيقية)</small></label>
+  <div class="rows" id="rows"></div>
+  <div class="mfoot"><button class="btn green" id="go">🚀 يلا نبدأ الدوري</button><button class="btn ghost" style="color:#2b2b55;background:#e8ecff;box-shadow:0 5px 0 #b9c3f0" data-close>إلغاء</button></div>`);
+ const rowsEl=m.querySelector('#rows'),cnt=m.querySelector('#cnt');
+ function draw(){
+  rowsEl.innerHTML=rows.map((r,i)=>`<div class="row"><button class="pick" data-p="${i}">${avHTML(r.avatar,'happy',50)}</button><button class="chip" data-u="${i}">📷</button><input type="text" data-n="${i}" value="${esc(r.name)}" maxlength="24"></div>`).join('');
+ }
+ function setCount(v){v=Math.max(2,Math.min(40,v|0||2));while(rows.length<v)rows.push(mk(rows.length));rows.length=v;cnt.value=v;draw()}
+ draw();
+ m.addEventListener('input',e=>{if(e.target.dataset.n!==undefined)rows[+e.target.dataset.n].name=e.target.value});
+ cnt.addEventListener('change',()=>setCount(+cnt.value));
+ m.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s)setCount(rows.length+ +b.dataset.s);
+  else if(b.dataset.p!==undefined){const r=rows[+b.dataset.p];r.avatar={type:'p',i:((r.avatar.type==='p'?r.avatar.i:0)+1)%PRESETS.length};draw()}
+  else if(b.dataset.u!==undefined){const i=+b.dataset.u,inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>inp.files[0]&&readPhoto(inp.files[0],d=>{rows[i].avatar={type:'photo',data:d};draw()});inp.click()}
+  else if(b.id==='go'){
+   const l={id:uid(),name:m.querySelector('#ln').value.trim()||`دوري سنة ${year}`,created:Date.now(),finished:false,hist:[],
+    students:rows.map((r,i)=>({id:uid(),name:r.name.trim()||`طالب ${i+1}`,avatar:r.avatar,points:0,mood:'neutral'}))};
+   S.leagues.unshift(l);S.cur=l.id;save();closeModal();render();toast('🎉 انطلق الدوري! اضغط ✅ لكل إجابة صح');
+  }
+ });
+}
+
+/* ============ شاشة الدوري ============ */
+let track;
+function renderLeague(){
+ const l=cur();
+ app.innerHTML=`<div class="bar-top">
+  <button class="btn ghost sm" data-a="home">🏠 الدوريات</button>
+  <button class="btn ghost sm" data-a="undo">↩️ تراجع</button>
+  <button class="btn ghost sm" data-a="addst">➕ طالب</button>
+  <span class="sp"></span>
+  <button class="btn ghost sm" data-a="mute">${S.mute?'🔇':'🔊'}</button>
+  <button class="btn sm" data-a="finish">🏁 إنهاء وتتويج</button></div>
+  <h1 class="title" data-a="rename" title="اضغط لتغيير الاسم">${esc(l.name)} ✏️</h1>
+  <div class="hero"><div class="cup">
+   <svg viewBox="0 0 200 232"><defs><linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff0a3"/><stop offset=".45" stop-color="#ffc21a"/><stop offset="1" stop-color="#e08400"/></linearGradient></defs>
+    <path d="M38 36 Q-14 34 18 96 Q36 124 66 116" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+    <path d="M162 36 Q214 34 182 96 Q164 124 134 116" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+    <path d="M34 14 H166 Q168 132 100 156 Q32 132 34 14Z" fill="url(#gold)" stroke="#c77700" stroke-width="3"/>
+    <path d="M46 22 Q48 110 84 138" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+    <rect x="90" y="152" width="20" height="34" fill="url(#gold)" stroke="#c77700" stroke-width="2"/>
+    <path d="M60 206 Q60 182 100 182 Q140 182 140 206Z" fill="url(#gold)" stroke="#c77700" stroke-width="3"/>
+    <rect x="48" y="204" width="104" height="22" rx="8" fill="#6b3f00"/><rect x="48" y="204" width="104" height="7" rx="4" fill="#fff" opacity=".2"/>
+    <path d="M100 -2 l5 11 12 1 -9 8 3 12 -11-6 -11 6 3-12 -9-8 12-1z" fill="#fff" opacity="0"/></svg>
+   <div class="medal" id="medal">🏆</div></div>
+   <div class="plate" id="plate"></div></div>
+  <div class="chart-wrap"><div class="scroller"><div class="track" id="track"><div class="gridlines"></div>
+   ${l.students.map((s,i)=>{const p=PAL[i%PAL.length];return `<div class="col" data-id="${s.id}" style="--c1:${p[0]};--c2:${p[1]}">
+    <div class="barzone"><div class="bar"><div class="avwrap"><div class="avslot"></div><div class="pts">0</div></div><div class="rank"></div></div></div>
+    <div class="foot"><div class="nm">${esc(s.name)}</div><div class="fbtns"><button class="btn green" data-pt="${s.id}">✅ +1</button><button class="btn ghost" data-st="${s.id}">⋯</button></div></div></div>`}).join('')}
+  </div></div></div>
+  <p style="text-align:center;opacity:.85;font-size:14px;margin-top:10px">✅ إجابة صح = +1 نقطة • «⋯» لإضافة/خصم نقاط أكثر وتعديل الطالب</p>`;
+ track=document.getElementById('track');
+ update(true);
+}
+
+function update(first){
+ const l=cur();if(!l||!track)return;
+ const {order,rk}=ranks(l),n=l.students.length;
+ const maxP=Math.max(10,...l.students.map(s=>s.points));
+ const sz=n<=4?124:n<=7?100:n<=12?84:72;
+ track.style.setProperty('--n',n);
+ track.style.setProperty('--avh',(sz*1.08+34)+'px');
+ order.forEach((s,i)=>{
+  const c=track.querySelector(`[data-id="${s.id}"]`);if(!c)return;
+  c.style.setProperty('--i',i);c.style.setProperty('--r',s.points/maxP);c.style.zIndex=n-i;
+  c.classList.toggle('first',rk[s.id]===1&&s.points>0);
+  const key=s.mood+'|'+sz+'|'+(s.avatar.type==='photo'?s.avatar.data.length:s.avatar.i);
+  const slot=c.querySelector('.avslot');
+  if(slot.dataset.k!==key){slot.dataset.k=key;slot.innerHTML=avHTML(s.avatar,s.mood,sz)}
+  const pt=c.querySelector('.pts');
+  if(pt.textContent!==String(s.points)){pt.textContent=s.points;if(!first){pt.classList.remove('pop');void pt.offsetWidth;pt.classList.add('pop')}}
+  const r=rk[s.id];c.querySelector('.rank').textContent=s.points===0?'':(r===1?'🥇':r===2?'🥈':r===3?'🥉':r);
+ });
+ // الكأس
+ const mx=order[0].points,leaders=order.filter(s=>s.points===mx);
+ const medal=document.getElementById('medal'),plate=document.getElementById('plate');
+ if(mx>0){const ld=leaders[0];medal.innerHTML=avHTML(ld.avatar,'king',100).replace('style="--s:100px"','style="--s:100%"');
+  plate.innerHTML=`${leaders.length>1?'تعادل في الصدارة 🤝':l.finished?'🏆 بطل الدوري':'👑 صاحب الكأس'}<small>${leaders.map(s=>esc(s.name)).join(' • ')} — ${mx} نقطة</small>`}
+ else{medal.textContent='🏆';plate.innerHTML='الكأس ينتظر بطله<small>ابدأ بإعطاء النقاط!</small>'}
+}
+
+function act(id,delta){
+ const l=cur(),col=track.querySelector(`[data-id="${id}"]`);
+ const r=addPoints(l,id,delta);if(!r)return;
+ const f=document.createElement('div');f.className='float '+(delta>0?'up':'down');f.textContent=(delta>0?'+':'')+delta;
+ col.querySelector('.barzone').appendChild(f);setTimeout(()=>f.remove(),1300);
+ update();
+ const me=l.students.find(s=>s.id===id);
+ if(r.newLeader){confetti(160);SND.win();toast(`👑 ${esc(me.name)} صاحب الكأس الجديد!`)}
+ else if(r.overtaken.length){SND.up();const names=r.overtaken.slice(0,3).map(s=>esc(s.name)).join(' و');confetti(50);
+  toast(`🚀 ${esc(me.name)} سبق ${names}!<br><small>${r.cry.length?names+' بيعيّط 😭':'والمتأخرين زعلانين 😢'}</small>`)}
+ else if(delta>0){SND.up();if(me.mood==='king')toast(`💪 ${esc(me.name)} في الصدارة!`)}
+ else{SND.down();toast(`😢 ${esc(me.name)} خسر ${-delta} نقطة`)}
+ if(delta<0&&r.cry.length)SND.sad();
+}
+function undo(){
+ const l=cur(),h=l.hist&&l.hist.pop();if(!h)return toast('مفيش حاجة للتراجع');
+ l.students.forEach(s=>{if(h[s.id]){s.points=h[s.id][0];s.mood=h[s.id][1]}});save();update();toast('↩️ تم التراجع')
+}
+
+/* ============ نافذة الطالب ============ */
+function studentModal(id){
+ const l=cur();
+ const m=showModal('');
+ function draw(){
+  const s=l.students.find(x=>x.id===id);if(!s)return closeModal();
+  const ph=s.avatar.type==='photo';
+  m.innerHTML=`<h2>${esc(s.name)}</h2>
+  <div class="big-av">${avHTML(s.avatar,s.mood,110)}<div class="pt">⭐ ${s.points}</div></div>
+  <label>إضافة نقاط (إجابات صحيحة)</label>
+  <div class="chips">${[1,2,3,5,10].map(v=>`<button class="chip plus" data-d="${v}">+${v}</button>`).join('')}</div>
+  <label>خصم نقاط</label>
+  <div class="chips">${[1,2,5].map(v=>`<button class="chip minus" data-d="-${v}">−${v}</button>`).join('')}</div>
+  <div class="row" style="margin-top:6px"><input type="number" id="cust" placeholder="رقم مخصص (مثلاً 7 أو -3)"><button class="btn green sm" id="addc">تطبيق</button></div>
+  <label>الاسم</label><input type="text" id="nm" value="${esc(s.name)}" maxlength="24">
+  <label>الشخصية <button class="chip" id="up" style="margin-right:6px">📷 صورة حقيقية</button></label>
+  <div class="avgrid">${PRESETS.map((p,i)=>`<button data-av="${i}" class="${!ph&&s.avatar.i===i?'sel':''}">${avHTML({type:'p',i},'happy',44)}</button>`).join('')}</div>
+  <label>ملامحه حسب ترتيبه</label>
+  <div class="moods">${MOODS.map(k=>`<div>${avHTML(ph?s.avatar:s.avatar,k,46)}<br>${MOODNAME[k]}</div>`).join('')}</div>
+  <div class="mfoot"><button class="btn" data-close>تمام ✔️</button><button class="btn red sm" id="rm">🗑️ حذف</button></div>`;
+ }
+ draw();
+ m.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.d){act(id,+b.dataset.d);draw()}
+  else if(b.id==='addc'){const v=parseInt(m.querySelector('#cust').value);if(v){act(id,v);draw()}}
+  else if(b.dataset.av!==undefined){l.students.find(x=>x.id===id).avatar={type:'p',i:+b.dataset.av};save();draw();update();renderKeepModal()}
+  else if(b.id==='up'){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>inp.files[0]&&readPhoto(inp.files[0],d=>{l.students.find(x=>x.id===id).avatar={type:'photo',data:d};save();draw();update()});inp.click()}
+  else if(b.id==='rm'){if(l.students.length<=2)return toast('لازم يفضل متنافسين على الأقل');
+   confirmBox('حذف الطالب؟','هتتمسح نقاطه من الدوري.',()=>{l.students=l.students.filter(x=>x.id!==id);save();closeModal();renderLeague()})}
+ });
+ m.addEventListener('change',e=>{if(e.target.id==='nm'){const s=l.students.find(x=>x.id===id);s.name=e.target.value.trim()||s.name;save();const n=track.querySelector(`[data-id="${id}"] .nm`);n.textContent=s.name;m.querySelector('h2').textContent=s.name;update()}});
+ const renderKeepModal=()=>{};
+}
+
+/* ============ نوافذ عامة ============ */
+let ovEl;
+function showModal(html){
+ closeModal();
+ ovEl=document.createElement('div');ovEl.className='ov';ovEl.innerHTML=`<div class="modal">${html}</div>`;
+ document.body.appendChild(ovEl);
+ ovEl.addEventListener('mousedown',e=>{if(e.target===ovEl)closeModal()});
+ ovEl.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeModal()});
+ return ovEl.firstChild;
+}
+function closeModal(){if(ovEl){ovEl.remove();ovEl=null}}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function confirmBox(t,d,ok){
+ const m=showModal(`<h2>${t}</h2><p style="text-align:center;font-size:18px">${d}</p><div class="mfoot"><button class="btn red" id="y">نعم</button><button class="btn" data-close>لا</button></div>`);
+ m.querySelector('#y').onclick=()=>{closeModal();ok()};
+}
+function podium(){
+ const l=cur(),{order,rk}=ranks(l),top=order.slice(0,3);
+ const cfg=[[1,'#ffc21a',200,'king'],[0,'#adb5bd',150,'happy'],[2,'#cd7f32',115,'happy']]; // ترتيب العرض: ثاني، أول، ثالث (ltr)
+ const disp=[top[1],top[0],top[2]],hs=[150,200,115],cs=['#adb5bd','#ffc21a','#cd7f32'],ms=['happy','king','happy'],ns=['🥈','🥇','🥉'];
+ const m=showModal(`<h2>🏆 ${esc(l.name)}</h2><div style="text-align:center;font-weight:900;font-size:18px">منصة التتويج</div>
+ <div class="podium">${disp.map((s,i)=>s?`<div class="pod">${avHTML(s.avatar,ms[i],64)}<div class="pn">${esc(s.name)}</div><div class="pp">${s.points} نقطة</div><div class="blk" style="height:${hs[i]*.7}px;background:${cs[i]}">${ns[i]}</div></div>`:'<div class="pod"></div>').join('')}</div>
+ <div class="rest">${order.slice(3).map((s,i)=>`<div><span>${rk[s.id]}. ${esc(s.name)}</span><span>${s.points}</span></div>`).join('')}</div>
+ <div class="mfoot"><button class="btn green" id="cp">📋 نسخ النتيجة</button><button class="btn" data-close>إغلاق</button></div>`);
+ m.querySelector('#cp').onclick=()=>{
+  const txt=`🏆 ${l.name}\n`+order.map(s=>`${rk[s.id]}. ${s.name} — ${s.points}`).join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('تم النسخ ✅'),()=>toast('تعذّر النسخ'));
+ };
+ confetti(220);SND.win();
+}
+
+/* ============ الأحداث ============ */
+document.addEventListener('click',e=>{
+ const t=e.target;
+ let b;
+ if(b=t.closest('[data-del]')){e.stopPropagation();const id=b.dataset.del;return confirmBox('حذف الدوري؟','هيتمسح الدوري بكل نتائجه.',()=>{S.leagues=S.leagues.filter(l=>l.id!==id);save();renderHome()})}
+ if(b=t.closest('[data-open]'))return go(b.dataset.open);
+ if(b=t.closest('[data-pt]'))return act(b.dataset.pt,1);
+ if(b=t.closest('[data-st]'))return studentModal(b.dataset.st);
+ if(b=t.closest('[data-a]')){
+  const a=b.dataset.a;
+  if(a==='new')newLeagueModal();
+  else if(a==='home'){S.cur=null;save();renderHome()}
+  else if(a==='undo')undo();
+  else if(a==='mute'){S.mute=!S.mute;save();b.textContent=S.mute?'🔇':'🔊'}
+  else if(a==='addst'){const l=cur(),n=l.students.length;const s={id:uid(),name:`طالب ${n+1}`,avatar:{type:'p',i:n%PRESETS.length},points:0,mood:'neutral'};l.students.push(s);save();renderLeague();studentModal(s.id)}
+  else if(a==='finish'){const l=cur();l.finished=true;save();update();podium()}
+  else if(a==='rename'){const l=cur();const m=showModal(`<h2>اسم الدوري</h2><input type="text" id="rn" value="${esc(l.name)}"><div class="mfoot"><button class="btn green" id="ok">حفظ</button></div>`);m.querySelector('#ok').onclick=()=>{l.name=m.querySelector('#rn').value.trim()||l.name;save();closeModal();renderLeague()}}
+ }
+});
+render();
+</script>
+</body>
+</html>
