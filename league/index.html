@@ -151,7 +151,7 @@ input{font-family:inherit}
 </style>
 </head>
 <body>
-<svg class="hidden-svg" aria-hidden="true"><defs><clipPath id="avclip"><circle cx="50" cy="50" r="48"/></clipPath></defs></svg>
+<svg class="hidden-svg" aria-hidden="true"><defs><clipPath id="avclip"><circle cx="50" cy="50" r="48"/></clipPath><radialGradient id="gloss" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#a0522d" stop-opacity=".18"/></radialGradient></defs></svg>
 <div id="app"></div>
 <canvas id="confetti"></canvas>
 <div id="toast"></div>
@@ -192,34 +192,46 @@ const cur=()=>S.leagues.find(l=>l.id===S.cur);
 /* ============ الشخصيات ============ */
 function avatarSVG(p,mood){
  const sk=p.skin,h=p.hair,sh=p.shirt,st=p.style,bow=p.bow||'#ff4d8d';
+ const girl=st===2||st===5||st===6;
+ const iris=['#4a2f1d','#2d6a9a','#2f8a55','#6a4a1e'][(st+(p.hair.length))%4];
  let back='',front='';
- if(st===2)back=`<path d="M19 58 Q15 16 50 16 Q85 16 81 58 L84 90 Q50 98 16 90Z" fill="${h}"/>`;
- if(st===5)back=`<path d="M13 62 Q9 8 50 8 Q91 8 87 62 Q90 86 96 104 L4 104 Q10 86 13 62Z" fill="${h}"/>`;
- if(st===6)back=`<circle cx="17" cy="50" r="11" fill="${h}"/><circle cx="83" cy="50" r="11" fill="${h}"/>`;
- if(st===0)front=`<path d="M23 50 Q20 18 50 19 Q80 18 77 50 Q72 32 50 33 Q28 32 23 50Z" fill="${h}"/>`;
- if(st===1)front=`<path d="M23 50 L21 30 L33 35 L36 15 L47 31 L57 12 L64 31 L77 22 L77 50 Q70 34 50 35 Q30 34 23 50Z" fill="${h}"/>`;
- if(st===2)front=`<path d="M22 52 Q22 20 50 21 Q78 20 78 52 Q68 30 44 34 Q30 38 22 52Z" fill="${h}"/>`;
- if(st===3)front=[[30,31],[42,24],[56,24],[69,31],[24,44],[76,44]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="${h}"/>`).join('');
- if(st===4)front=`<path d="M23 46 Q24 17 50 17 Q76 17 77 46Z" fill="${h}"/><path d="M26 45 Q50 38 74 45 L92 52 Q50 46 22 52Z" fill="${h}" stroke="#0003" stroke-width="1.5"/>`;
- if(st===5)front=`<path d="M22 60 Q20 20 50 21 Q80 20 78 60 Q76 38 50 37 Q24 38 22 60Z" fill="${h}"/><path d="M22 60 Q20 20 50 21 Q80 20 78 60" fill="none" stroke="#0002" stroke-width="2"/>`;
- if(st===6)front=`<path d="M23 50 Q20 18 50 19 Q80 18 77 50 Q60 36 50 40 Q40 36 23 50Z" fill="${h}"/><circle cx="15" cy="40" r="5.5" fill="${bow}"/><circle cx="85" cy="40" r="5.5" fill="${bow}"/>`;
- const E=x=>`<circle cx="${x}" cy="55" r="3.8" fill="#222"/><circle cx="${x+1.3}" cy="53.7" r="1.3" fill="#fff"/>`;
- const brow=(a,b)=>`<path d="${a}" stroke="#2a1a12" stroke-width="3" stroke-linecap="round" fill="none"/><path d="${b}" stroke="#2a1a12" stroke-width="3" stroke-linecap="round" fill="none"/>`;
- const cheeks=`<circle cx="30" cy="65" r="5" fill="#ff8aa0" opacity=".55"/><circle cx="70" cy="65" r="5" fill="#ff8aa0" opacity=".55"/>`;
+ const shine=`<path d="M33 27 Q43 20 54 22" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".32"/>`;
+ if(st===2)back=`<path d="M18 58 Q13 14 50 14 Q87 14 82 58 L86 92 Q50 100 14 92Z" fill="${h}"/><path d="M18 60 L16 90" stroke="#0002" stroke-width="3"/>`;
+ if(st===5)back=`<path d="M12 62 Q8 6 50 6 Q92 6 88 62 Q91 88 97 106 L3 106 Q9 88 12 62Z" fill="${h}"/><path d="M14 80 Q20 96 12 104 M86 80 Q80 96 88 104" stroke="#0002" stroke-width="3" fill="none"/>`;
+ if(st===6)back=`<path d="M10 40 Q4 56 12 66 Q22 62 24 46Z" fill="${h}"/><path d="M90 40 Q96 56 88 66 Q78 62 76 46Z" fill="${h}"/>`;
+ if(st===0)front=`<path d="M22 52 Q18 16 50 17 Q82 16 78 52 Q74 34 58 32 Q40 38 30 34 Q24 40 22 52Z" fill="${h}"/>${shine}`;
+ if(st===1)front=`<path d="M22 52 L19 30 L32 36 L33 12 L45 29 L55 8 L63 29 L78 18 L78 52 Q72 34 50 35 Q28 34 22 52Z" fill="${h}"/><path d="M36 18 L42 28 M56 14 L60 26" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".3"/>`;
+ if(st===2)front=`<path d="M21 56 Q18 17 50 18 Q82 17 79 56 Q74 38 60 33 Q44 40 31 34 Q23 42 21 56Z" fill="${h}"/>${shine}`;
+ if(st===3)front=[[28,33],[40,24],[54,22],[67,26],[75,38],[24,46],[76,50],[34,36],[62,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11.5" fill="${h}"/>`).join('')+`<path d="M33 22 Q40 17 48 18" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".25"/>`;
+ if(st===4)front=`<path d="M23 46 Q24 14 50 14 Q76 14 77 46Z" fill="${h}"/><path d="M50 14 V45" stroke="#0002" stroke-width="2"/><circle cx="50" cy="14" r="3" fill="#fff" opacity=".5"/><path d="M25 44 Q52 36 76 44 L94 52 Q52 46 20 52Z" fill="${h}" stroke="#0003" stroke-width="1.5"/>`;
+ if(st===5)front=`<path d="M21 62 Q18 18 50 19 Q82 18 79 62 Q78 38 50 36 Q22 38 21 62Z" fill="${h}"/><path d="M21 62 Q18 18 50 19 Q82 18 79 62" fill="none" stroke="#0002" stroke-width="2"/><path d="M30 28 Q42 21 56 24" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".3"/>`;
+ if(st===6)front=`<path d="M22 52 Q18 16 50 17 Q82 16 78 52 Q64 34 50 40 Q36 34 22 52Z" fill="${h}"/>${shine}<g><path d="M8 42 L20 36 L20 48Z" fill="${bow}"/><path d="M32 42 L20 36 L20 48Z" fill="${bow}" opacity=".85"/><circle cx="20" cy="42" r="3" fill="#fff" opacity=".7"/></g><g><path d="M92 42 L80 36 L80 48Z" fill="${bow}"/><path d="M68 42 L80 36 L80 48Z" fill="${bow}" opacity=".85"/><circle cx="80" cy="42" r="3" fill="#fff" opacity=".7"/></g>`;
+ const y=55;
+ const eye=x=>`<ellipse cx="${x}" cy="${y}" rx="5.4" ry="6.2" fill="#fff" stroke="#0003" stroke-width=".8"/><circle cx="${x}" cy="${y+.6}" r="4" fill="${iris}"/><circle cx="${x}" cy="${y+.6}" r="2.1" fill="#111"/><circle cx="${x+1.6}" cy="${y-1.6}" r="1.5" fill="#fff"/><circle cx="${x-1.3}" cy="${y+2.2}" r=".8" fill="#fff"/>`;
+ const lash=girl?`<path d="M33.2 51.5 L30.6 49.6 M34.4 49.4 L32.4 47 M66.8 51.5 L69.4 49.6 M65.6 49.4 L67.6 47" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>`:'';
+ const bw=(a,b,c='#2a1a12')=>`<path d="${a}" stroke="${c}" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="${b}" stroke="${c}" stroke-width="3.2" stroke-linecap="round" fill="none"/>`;
+ const nose=`<path d="M48 63 Q50 66 52 63" stroke="#7a3b12" stroke-opacity=".5" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+ const cheeks=`<circle cx="29" cy="66" r="5.5" fill="#ff6f8f" opacity=".42"/><circle cx="71" cy="66" r="5.5" fill="#ff6f8f" opacity=".42"/>`;
  let f='',top='',bg='#dfe9ff';
  if(mood==='king'){bg='#ffe9a8';
-  f=E(39)+E(61)+brow('M30 46 L45 50','M70 46 L55 50')+`<path d="M37 65 Q50 84 63 65Z" fill="#7a1f2b"/><path d="M39 65.6 Q50 70 61 65.6 Q50 68 39 65.6Z" fill="#fff"/>`+cheeks;
-  top=`<path d="M31 24 L33 2 L42 13 L50 -3 L58 13 L67 2 L69 24Z" fill="#ffc400" stroke="#e08a00" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="-3" r="2.6" fill="#ff5d6c"/><circle cx="33" cy="2" r="2.2" fill="#3d8bff"/><circle cx="67" cy="2" r="2.2" fill="#3ddc84"/><text x="76" y="16" font-size="15">✨</text>`;
+  f=eye(39)+eye(61)+`<path d="M32 ${y-9} L46 ${y-9} L46 ${y-.5} L32 ${y-4.5}Z M54 ${y-9} L68 ${y-9} L68 ${y-4.5} L54 ${y-.5}Z" fill="${sk}"/><path d="M33 ${y-4.5} L46 ${y-.5} M67 ${y-4.5} L54 ${y-.5}" stroke="#2a1a12" stroke-width="2" stroke-linecap="round"/>`+lash+bw('M30 45 L46 50','M70 45 L54 50')+nose+
+  `<path d="M36 68 Q50 86 64 68 Q50 72 36 68Z" fill="#8a1f33" stroke="#8a1f33" stroke-width="1.5" stroke-linejoin="round"/><path d="M38.5 68.6 Q50 73 61.5 68.6 L60.5 72 Q50 76 39.5 72Z" fill="#fff"/>`+cheeks;
+  top=`<path d="M29 24 L31 0 L41 12 L50 -6 L59 12 L69 0 L71 24Z" fill="#ffc400" stroke="#d98200" stroke-width="2" stroke-linejoin="round"/><path d="M31 21 H69" stroke="#fff" stroke-width="2" opacity=".5"/><circle cx="50" cy="-6" r="3" fill="#ff5d6c"/><circle cx="31" cy="0" r="2.5" fill="#3d8bff"/><circle cx="69" cy="0" r="2.5" fill="#3ddc84"/><circle cx="50" cy="15" r="2.6" fill="#ff5d6c"/><text x="76" y="14" font-size="15">✨</text><text x="6" y="22" font-size="11">⭐</text>`;
  }else if(mood==='happy'){bg='#c9f2c7';
-  f=E(39)+E(61)+`<path d="M32 47 Q38 43 45 47" stroke="#2a1a12" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M55 47 Q62 43 68 47" stroke="#2a1a12" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M39 64 Q50 80 61 64Z" fill="#7a1f2b"/><path d="M44 71 Q50 66 56 71 Q50 76 44 71Z" fill="#ff7a8a"/>`+cheeks;
+  f=eye(39)+eye(61)+`<path d="M32 ${y+7} Q39 ${y+1.5} 46 ${y+7} L46 ${y+9} L32 ${y+9}Z M54 ${y+7} Q61 ${y+1.5} 68 ${y+7} L68 ${y+9} L54 ${y+9}Z" fill="${sk}"/>`+lash+bw('M32 46 Q39 41 46 45','M54 45 Q61 41 68 46')+nose+
+  `<path d="M38 66 Q50 84 62 66 Q50 70 38 66Z" fill="#8a1f33" stroke="#8a1f33" stroke-width="1.5" stroke-linejoin="round"/><path d="M40 66.6 Q50 70 60 66.6 L59 69 Q50 72.4 41 69Z" fill="#fff"/><path d="M44 75 Q50 70.5 56 75 Q50 79 44 75Z" fill="#ff7a8a"/>`+cheeks;
  }else if(mood==='neutral'){
-  f=E(39)+E(61)+`<path d="M42 68 Q50 74 58 68" stroke="#7a1f2b" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  f=eye(39)+eye(61)+lash+bw('M32 46 Q39 43.5 46 46','M54 46 Q61 43.5 68 46')+nose+`<path d="M42 69 Q50 75 58 69" stroke="#8a1f33" stroke-width="3" fill="none" stroke-linecap="round"/>`+`<circle cx="29" cy="66" r="5" fill="#ff6f8f" opacity=".25"/><circle cx="71" cy="66" r="5" fill="#ff6f8f" opacity=".25"/>`;
  }else if(mood==='sad'){bg='#d5dbe8';
-  f=E(39)+E(61)+`<circle cx="40" cy="57" r="1.6" fill="#fff"/><circle cx="62" cy="57" r="1.6" fill="#fff"/>`+brow('M30 51 L45 46','M70 51 L55 46')+`<path d="M42 72 Q50 63 58 72" stroke="#7a1f2b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M76 40 q-5 9 0 13 q5 -4 0 -13" fill="#7fd4ff"/>`;
+  f=eye(39)+eye(61)+`<path d="M32 ${y-9} L46 ${y-9} L46 ${y-5.5} L32 ${y-1.5}Z M54 ${y-9} L68 ${y-9} L68 ${y-1.5} L54 ${y-5.5}Z" fill="${sk}"/><circle cx="37" cy="${y+3}" r="1.5" fill="#fff"/><circle cx="59" cy="${y+3}" r="1.5" fill="#fff"/>`+lash+bw('M30 51 L46 45','M70 51 L54 45')+nose+
+  `<path d="M42 74 Q50 64 58 74" stroke="#8a1f33" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M78 36 q-6 10 0 15 q6 -5 0 -15" fill="#7fd4ff" stroke="#fff" stroke-width="1"/><circle cx="38" cy="63" r="2" fill="#a9defc" opacity=".8"/>`;
  }else{bg='#bfd9f5';
-  f=`<path d="M32 51 L45 56 L32 61" stroke="#222" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 51 L55 56 L68 61" stroke="#222" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+brow('M30 48 L45 43','M70 48 L55 43')+`<path d="M40 77 Q50 62 60 77Z" fill="#7a1f2b"/><path class="tear" d="M36 60 q-5 12 0 22 q6 -10 0 -22" fill="#5ac8ff"/><path class="tear b" d="M64 60 q5 12 0 22 q-6 -10 0 -22" fill="#5ac8ff"/><path class="tear b" d="M30 64 q-3 8 0 14 q4 -6 0 -14" fill="#8fdcff"/><path class="tear" d="M70 64 q3 8 0 14 q-4 -6 0 -14" fill="#8fdcff"/>`;
+  f=`<path d="M32 52 L46 57 L32 62" stroke="#222" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 52 L54 57 L68 62" stroke="#222" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+bw('M29 47 L46 42','M71 47 L54 42')+nose+
+  `<path d="M38 79 Q50 60 62 79 Q50 74 38 79Z" fill="#8a1f33" stroke="#8a1f33" stroke-width="1.5" stroke-linejoin="round"/><path d="M45 77 Q50 72 55 77 Q50 79 45 77Z" fill="#ff7a8a"/>`+
+  `<path class="tear" d="M34 60 q-6 14 0 24 q7 -11 0 -24" fill="#5ac8ff" stroke="#fff" stroke-width="1"/><path class="tear b" d="M66 60 q6 14 0 24 q-7 -11 0 -24" fill="#5ac8ff" stroke="#fff" stroke-width="1"/><path class="tear b" d="M28 65 q-3 8 0 14 q4 -6 0 -14" fill="#8fdcff"/><path class="tear" d="M72 65 q3 8 0 14 q-4 -6 0 -14" fill="#8fdcff"/>`+`<circle cx="29" cy="66" r="5" fill="#ff6f8f" opacity=".4"/><circle cx="71" cy="66" r="5" fill="#ff6f8f" opacity=".4"/>`;
  }
- return `<svg viewBox="0 -8 100 108" aria-hidden="true"><g clip-path="url(#avclip)"><circle cx="50" cy="50" r="48" fill="${bg}"/><path d="M8 104 Q10 80 36 78 L64 78 Q90 80 92 104Z" fill="${sh}"/>${back}<rect x="42" y="72" width="16" height="14" fill="${sk}"/><circle cx="24" cy="56" r="5" fill="${sk}"/><circle cx="76" cy="56" r="5" fill="${sk}"/><ellipse cx="50" cy="54" rx="26" ry="28" fill="${sk}"/>${front}${f}</g><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="3"/>${top}</svg>`;
+ const body=`<path d="M4 106 Q6 80 34 77 L66 77 Q94 80 96 106Z" fill="${sh}"/><path d="M34 77 L50 94 L66 77" fill="${sk}" stroke="#fff" stroke-width="3" stroke-linejoin="round" opacity="1"/><path d="M6 98 Q50 90 94 98" stroke="#fff" stroke-width="3" opacity=".25" fill="none"/>`;
+ return `<svg viewBox="0 -8 100 108" aria-hidden="true"><g clip-path="url(#avclip)"><circle cx="50" cy="50" r="48" fill="${bg}"/>${body}${back}<ellipse cx="50" cy="80" rx="13" ry="5" fill="#000" opacity=".14"/><rect x="42" y="72" width="16" height="14" rx="4" fill="${sk}"/><ellipse cx="50" cy="80" rx="13" ry="4" fill="#000" opacity=".1"/><ellipse cx="23.5" cy="57" rx="5" ry="6" fill="${sk}"/><ellipse cx="76.5" cy="57" rx="5" ry="6" fill="${sk}"/><circle cx="23.5" cy="57" r="2.2" fill="#e08a6a" opacity=".5"/><circle cx="76.5" cy="57" r="2.2" fill="#e08a6a" opacity=".5"/><ellipse cx="50" cy="54" rx="26" ry="28.5" fill="${sk}"/><ellipse cx="50" cy="54" rx="26" ry="28.5" fill="url(#gloss)"/>${front}${f}</g><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="3"/>${top}</svg>`;
 }
 function avHTML(a,mood,size){
  const photo=a.type==='photo';
